@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asymmetric Wing · Kernvault</title>
+<meta name="description" content="P-01. Two wings, neither of them the main one. A diagonal tandem, taken from first principles through CFD, vortex lattice and closed-loop flight simulation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../style.css"></head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="../../">KERNVAULT</a>
+<nav><a href="../../">Projects</a><a href="../../about.html">About</a><a href="https://github.com/kernvault">GitHub</a></nav></div></header>
+<main class="wrap"><article>
+<div class="meta">P-01 · Nov 2026 <span class="tag">Aero</span><span class="tag">Flight dynamics</span><span class="tag">In progress</span></div>
+<h1>Asymmetric Wing</h1>
+<p class="lede">Two wings, and neither of them is the main wing. One sits forward on the right, the other aft on the left, and the aircraft balances on the line between them.</p>
+
+<figure><div class="thumb withheld">Airframe withheld</div><figcaption>FIG. 00 · Not yet. It gets shown when it flies.</figcaption></figure>
+
+<table class="specs">
+<tr><td>Configuration</td><td>Diagonal tandem, single boom</td></tr>
+<tr><td>Span, tip to tip</td><td>1000 mm</td></tr>
+<tr><td>Reference area</td><td>0.145 m²</td></tr>
+<tr><td>Mass (CAD, all-up)</td><td>581 g</td></tr>
+<tr><td>Cruise</td><td>14.3 m/s · Re ≈ 1.4 × 10⁵</td></tr>
+<tr><td>Control surfaces</td><td>3 + rudder</td></tr>
+<tr><td>Airfoil</td><td><span class="redact">withheld</span></td></tr>
+<tr><td>Status</td><td>Simulated, flown in software, not yet built</td></tr>
+</table>
+
+<h2>01 · The premise</h2>
+<p>Almost every aircraft you have seen solves pitch with one large wing and one small tail that pushes down. The tail costs lift and earns its keep with stability. A tandem lets both surfaces lift. Put the two wings on opposite sides of the boom and something stranger happens: the aircraft no longer has a plane of symmetry. Pitch, roll and yaw stop being separate problems.</p>
+<p>I don't know yet whether that is useful. That is the honest reason for doing it. The point of P-01 is to find out, properly, using the same chain of tools a real programme would, before a single part is printed.</p>
+
+<h2>02 · First principles</h2>
+<p>Start with pitch. Take moments about the centre of gravity. The front wing at <var>x<sub>f</sub></var> and the rear wing at <var>x<sub>r</sub></var> must balance:</p>
+<div class="eq"><math display="block"><mrow><msub><mi>C</mi><msub><mi>L</mi><mi>f</mi></msub></msub><msub><mi>S</mi><mi>f</mi></msub><mo>(</mo><msub><mi>x</mi><mi>cg</mi></msub><mo>−</mo><msub><mi>x</mi><mi>f</mi></msub><mo>)</mo><mo>=</mo><msub><mi>C</mi><msub><mi>L</mi><mi>r</mi></msub></msub><msub><mi>S</mi><mi>r</mi></msub><mo>(</mo><msub><mi>x</mi><mi>r</mi></msub><mo>−</mo><msub><mi>x</mi><mi>cg</mi></msub><mo>)</mo><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><mfrac><msub><mi>C</mi><msub><mi>L</mi><mi>f</mi></msub></msub><msub><mi>C</mi><msub><mi>L</mi><mi>r</mi></msub></msub></mfrac><mo>=</mo><mfrac><mrow><msub><mi>S</mi><mi>r</mi></msub><mo>(</mo><msub><mi>x</mi><mi>r</mi></msub><mo>−</mo><msub><mi>x</mi><mi>cg</mi></msub><mo>)</mo></mrow><mrow><msub><mi>S</mi><mi>f</mi></msub><mo>(</mo><msub><mi>x</mi><mi>cg</mi></msub><mo>−</mo><msub><mi>x</mi><mi>f</mi></msub><mo>)</mo></mrow></mfrac></mrow></math></div>
+<p>For the pair to be stable, the CG has to sit ahead of the neutral point, the lift-curve-weighted centre of the two wings:</p>
+<div class="eq"><math display="block"><mrow><msub><mi>x</mi><mi>np</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>f</mi></msub><msub><mi>S</mi><mi>f</mi></msub><msub><mi>x</mi><mi>f</mi></msub><mo>+</mo><mi>η</mi><msub><mi>a</mi><mi>r</mi></msub><msub><mi>S</mi><mi>r</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>d</mi><mi>ε</mi></mrow><mrow><mi>d</mi><mi>α</mi></mrow></mfrac><mo>)</mo><msub><mi>x</mi><mi>r</mi></msub></mrow><mrow><msub><mi>a</mi><mi>f</mi></msub><msub><mi>S</mi><mi>f</mi></msub><mo>+</mo><mi>η</mi><msub><mi>a</mi><mi>r</mi></msub><msub><mi>S</mi><mi>r</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>d</mi><mi>ε</mi></mrow><mrow><mi>d</mi><mi>α</mi></mrow></mfrac><mo>)</mo></mrow></mfrac></mrow></math></div>
+<p>Put the CG there and the two equations together force a conclusion that sounds wrong the first time you hear it: the smaller front wing has to work harder per square metre than the big one behind it. Its lift coefficient must be higher, so it stalls first and the nose drops. That is the safe way round. So the wings are not the same size, and they cannot be. Equal wings at equal incidence trim only with the CG at the neutral point, where stability is exactly zero.</p>
+<p>Then roll. With the wings on opposite sides, each one's lift acts at its own spanwise centroid. The aircraft is level only if the lateral lift centroid lands on the CG:</p>
+<div class="eq"><math display="block"><mrow><msub><mi>y</mi><mi>cg</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>f</mi></msub><msub><mover><mi>y</mi><mo>‾</mo></mover><mi>f</mi></msub><mo>+</mo><msub><mi>L</mi><mi>r</mi></msub><msub><mover><mi>y</mi><mo>‾</mo></mover><mi>r</mi></msub></mrow><mrow><msub><mi>L</mi><mi>f</mi></msub><mo>+</mo><msub><mi>L</mi><mi>r</mi></msub></mrow></mfrac><mspace width="1em"/><mo>→</mo><mspace width="1em"/><msub><mi>y</mi><mi>cg</mi></msub><mo>≈</mo><mo>−</mo><mn>36</mn><mtext> mm</mtext></mrow></math></div>
+<p>So the mass is deliberately offset 36 mm toward the rear wing. That holds at exactly one lift split. Change the angle of attack and the split changes, and the balance goes with it.</p>
+
+<h2>03 · Computational fluid dynamics</h2>
+<p>Theory gives the shape of the answer. The numbers came from a full three-dimensional RANS solution: OpenFOAM, <span class="mono">snappyHexMesh</span>, k-ω SST, no symmetry plane, because there isn't one.</p>
+<figure><img src="img/01-boundary-layer.png" alt="Close-up of a CFD mesh wrapping the leading edge of an airfoil, with thin layered cells hugging the surface" loading="lazy"><figcaption>FIG. 01 · Prism layers at a leading edge. Later meshes resolve the wall directly at y⁺ ≈ 1 instead of modelling it.</figcaption></figure>
+<p>Before believing any of it, the grid has to be shown not to matter. Three meshes, 0.92 to 2.45 million cells: lift moved 0.4 %, pitching moment 0.2 % and roll 0.3 % between the last two. Drag converges more slowly. Richardson extrapolation puts it at C<sub>D</sub> ≈ 0.042, with a grid convergence index of 8.9 %. That is honest, not perfect, and it is written down as such. A 9.6 million cell wall-resolved mesh followed for the final runs.</p>
+<figure><img src="img/02-grid-study.png" alt="Grid study: lift, drag, pitch and roll coefficients against cell count, with convergence histories below" loading="lazy"><figcaption>FIG. 02 · Grid independence at α = 4°. Top: coefficient against mesh size. Bottom: the solver settling.</figcaption></figure>
+<p>What it found:</p>
+<ul class="findings">
+<li><b>Pitch-stable, with the neutral point at x = 0.417 m.</b> It trimmed at the wrong angle at first, so the geometry was revised: front incidence up to 5°, CG to 0.33 m.</li>
+<li><b>Roll-balanced near α ≈ 1°, right next to cruise.</b> Away from it, the right wing drops as α rises.</li>
+<li><b>Roll moment that changes with angle of attack: ∂C<sub>l</sub>/∂α ≈ 0.36 rad⁻¹.</b> On a normal aircraft that number is zero by symmetry. This is the coupling, measured.</li>
+<li><b>No surprises in ±4° of sideslip.</b> The yaw and roll response stayed linear and close to symmetric.</li>
+</ul>
+
+<h2>04 · The coupling, confirmed</h2>
+<p>A single CFD point takes hours. To explore the design space you need something faster that still knows about trailing vorticity. I used AVL, Mark Drela's vortex-lattice code: a few seconds per configuration, full stability derivatives, and the eigenmodes of the linearised aircraft. It is lower-order, so it has to earn trust first. On the CFD geometry it gave ∂C<sub>l</sub>/∂α = 0.41 rad⁻¹ against the CFD's 0.36, and a neutral point 11 mm from the CFD value. Two different methods telling the same story.</p>
+<p>The story is this. Pitching the aircraft rolls it, and rolling it pitches it. In derivative form:</p>
+<div class="eq"><math display="block"><mrow><msub><mi>C</mi><msub><mi>m</mi><mi>p</mi></msub></msub><mo>=</mo><mn>3.21</mn><mo>,</mo><mspace width="1.5em"/><msub><mi>C</mi><msub><mi>l</mi><mi>q</mi></msub></msub><mo>=</mo><mn>3.48</mn><mo>,</mo><mspace width="1.5em"/><msub><mi>C</mi><msub><mi>l</mi><mi>α</mi></msub></msub><mo>=</mo><mn>0.41</mn><mspace width="1.5em"/><mtext>(per rad / per nondimensional rate)</mtext></mrow></math></div>
+<p>On a symmetric aircraft all three are zero. Here they are the same size as the terms that normally dominate. Combined with the pitch stiffness, they create a mode that conventional aircraft do not have: a coupled pitch-roll divergence once the CG moves aft of 0.345 m. My first instinct was to move the CG aft to fix the trim. The model said that was exactly wrong, so I reversed it. The figure below is a sweep of that and three other design variables.</p>
+<figure><img src="img/05-parameter-study.png" alt="Grid of plots sweeping dihedral, fin size, CG position and rear split point against eigenvalues, Dutch roll damping, lateral derivatives and control authority" loading="lazy"><figcaption>FIG. 03 · Four design sweeps in AVL. Third column: the worst eigenvalue climbs steeply once the CG passes 0.345 m.</figcaption></figure>
+
+<h2>05 · Separating pitch from roll</h2>
+<p>This is the part I'm proudest of, because it came from questioning my own plan rather than following it.</p>
+<p>Every control surface produces some roll and some pitch. Write each surface as a column of a control-effectiveness matrix:</p>
+<div class="eq"><math display="block"><mrow><mrow><mo>[</mo><mtable><mtr><mtd><msub><mi>C</mi><mi>l</mi></msub></mtd></mtr><mtr><mtd><msub><mi>C</mi><mi>m</mi></msub></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><mi mathvariant="bold">B</mi><mi mathvariant="bold">δ</mi><mo>,</mo><mspace width="1.5em"/><mi mathvariant="bold">δ</mi><mo>=</mo><msup><mi mathvariant="bold">B</mi><mi>T</mi></msup><msup><mrow><mo>(</mo><mi mathvariant="bold">B</mi><msup><mi mathvariant="bold">B</mi><mi>T</mi></msup><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>[</mo><mtable><mtr><mtd><msub><mi>C</mi><msub><mi>l</mi><mtext>cmd</mtext></msub></msub></mtd></mtr><mtr><mtd><msub><mi>C</mi><msub><mi>m</mi><mtext>cmd</mtext></msub></msub></mtd></mtr></mtable><mo>]</mo></mrow></mrow></math></div>
+<p>With one aileron per wing, both columns point along the same diagonal through the CG. Their directions in roll-pitch space were 99.9° and −80.2°, a hair under 180° apart. The matrix is effectively rank one. The best pure roll the aircraft could produce, with no pitch, was C<sub>l</sub> = 0.0003. Effectively nothing. The aircraft could roll or pitch, but never one without the other.</p>
+<p>Splitting the surfaces into inboard and outboard sections changes their lever arms, and the columns separate. With all four split, pure roll rises to C<sub>l</sub> = 0.057 and pure pitch to C<sub>m</sub> = 0.30. Then came the better question: does the front wing need it too? It doesn't. Splitting only the rear wing keeps 87 % of the pitch authority and 82 % of the roll, with one servo fewer and a simpler front wing.</p>
+<figure><img src="img/03-control-authority.png" alt="Terminal output comparing control derivatives with one aileron per wing against split surfaces" loading="lazy"><figcaption>FIG. 04 · The moment it clicked. Top: one surface per wing, pure roll 0.0003. Bottom: split, 0.0574.</figcaption></figure>
+<p>The same matrix runs in reverse in flight. A Lua script on the flight controller takes ordinary roll and pitch demands and solves for three surface angles, 200 times a second. It also cancels the rate coupling from the gyros, before it can feed itself:</p>
+<div class="eq"><math display="block"><mrow><msubsup><mi>C</mi><mi>l</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>C</mi><msub><mi>l</mi><mtext>cmd</mtext></msub></msub><mo>−</mo><msub><mi>C</mi><msub><mi>l</mi><mi>q</mi></msub></msub><mfrac><mrow><mi>q</mi><mover><mi>c</mi><mo>‾</mo></mover></mrow><mrow><mn>2</mn><mi>V</mi></mrow></mfrac><mo>,</mo><mspace width="1.5em"/><msubsup><mi>C</mi><mi>m</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>C</mi><msub><mi>m</mi><mtext>cmd</mtext></msub></msub><mo>−</mo><msub><mi>C</mi><msub><mi>m</mi><mi>p</mi></msub></msub><mfrac><mrow><mi>p</mi><mi>b</mi></mrow><mrow><mn>2</mn><mi>V</mi></mrow></mfrac></mrow></math></div>
+
+<h2>06 · Stability, mode by mode</h2>
+<p>Linearise the final configuration about cruise and solve for its eigenvalues. Each is a way the aircraft wants to move:</p>
+<table class="specs modes">
+<tr><td>Roll subsidence</td><td>λ = −18.5 s⁻¹ · τ = 54 ms</td></tr>
+<tr><td>Short period</td><td>λ = −4.64 ± 3.13i</td></tr>
+<tr><td>Dutch roll</td><td>λ = −0.71 ± 5.85i · ζ = 0.12</td></tr>
+<tr><td>Spiral</td><td>λ = −0.019 · convergent, barely</td></tr>
+<tr><td>Phugoid</td><td>λ = +0.011 ± 0.67i · <span class="warn">divergent, T ≈ 9 s</span></td></tr>
+</table>
+<p>All stable except the phugoid, a slow speed-and-height exchange that roughly doubles every minute. Any pilot or autopilot handles that without noticing. Getting there took a dihedral study, 0 to 7° per wing. On this layout, dihedral does something unusual: each wing's lift tilts inward at a different point along the boom, so dihedral produces yaw. The final design uses 1.5°, a fin scaled up 1.4× (about twice the area) and 5° of front-wing incidence.</p>
+<figure><img src="img/04-root-locus.png" alt="AVL root locus plot showing eigenvalues on the complex plane" loading="lazy"><figcaption>FIG. 05 · Root locus from AVL on an earlier revision. Everything left of zero decays; anything right of it grows.</figcaption></figure>
+
+<h2>07 · Flown, in software</h2>
+<p>Derivatives on paper are not flight. I wrote a six-degree-of-freedom model of the aircraft in Python, driven directly by the AVL derivatives, the CFD drag polar, a stall model and the full inertia tensor from CAD, including the cross-product of inertia the asymmetry creates. I checked its linearised eigenvalues against AVL's. Then I connected it to an unmodified ArduPilot autopilot running in software-in-the-loop.</p>
+<p>The first closed-loop flights oscillated up to 800°/s: the coupling fed through the controller. Gyro decoupling in the mixer, and a 300 Hz control loop, fixed it. It then flew an autonomous mission: takeoff, two laps of a 250 m box at 60 m holding height to ±1 m, and a return home. I've also flown it by hand from a transmitter.</p>
+<figure><img src="img/06-mission.png" alt="Autonomous mission plots: ground track of a square circuit, height and speed, attitude against demand, and control surface deflections" loading="lazy"><figcaption>FIG. 06 · Autonomous mission in SITL. Bottom right: three surfaces and a rudder, mixed in real time from ordinary roll and pitch demands.</figcaption></figure>
+<p>A second, independent model in JSBSim reproduces the first to within a degree or two through a hands-off glide, and follows it through a violent post-stall roll departure. It also found something every earlier model missed. The motor sits on the centreline, but the CG is 36 mm off it, so thrust yaws the aircraft. Trimmed cruise needs 5.6° of rudder and holds 3° of sideslip. The vortex lattice couldn't see it, because it has no motor. That goes into the next revision.</p>
+<figure><img src="img/07-jsbsim-check.png" alt="Time histories comparing two flight models: roll, pitch, angle of attack and airspeed, overlaid closely" loading="lazy"><figcaption>FIG. 07 · Two flight models, one aircraft. Top: hands-off, nearly indistinguishable. Bottom: past the stall, where small differences grow, as they should.</figcaption></figure>
+
+<h2>08 · Toolchain</h2>
+<table class="specs">
+<tr><td>Geometry</td><td>FreeCAD, scripted end to end in Python</td></tr>
+<tr><td>CFD</td><td>OpenFOAM · snappyHexMesh · k-ω SST · ParaView</td></tr>
+<tr><td>Low-order aero</td><td>AVL 3.52 · vortex lattice + eigenanalysis</td></tr>
+<tr><td>Flight model</td><td>Custom 6-DOF (Python, NumPy) · JSBSim</td></tr>
+<tr><td>Autopilot</td><td>ArduPilot SITL · Lua control allocation</td></tr>
+<tr><td>Visual sim</td><td>FlightGear <span class="warn">integration in progress</span></td></tr>
+<tr><td>Fabrication</td><td>FDM: LW-PLA skins, CF-PLA joints, carbon spars</td></tr>
+</table>
+
+<h2>09 · Status, honestly</h2>
+<ul class="findings">
+<li><b>Done:</b> sizing from first principles, CFD with a grid study, AVL design sweeps, control allocation, closed-loop autonomous flight in simulation.</li>
+<li><b>Open:</b> the phugoid, the thrust-line yaw, no propeller in the CFD, and a drag figure that is only good to about ±9 %.</li>
+<li><b>Broken:</b> in FlightGear the aircraft currently starts underground and leaves for orbit within 15 milliseconds. I'm working on it.</li>
+<li><b>Next:</b> print it. Every part is already sized for the printer bed, and the build model's mass properties are what the simulations fly. When the real thing leaves a hand, every number on this page becomes a prediction that can be wrong in public.</li>
+</ul>
+<p class="signoff">That last part is the one I'm looking forward to.</p>
+</article></main>
+<footer><div class="wrap"><span>© 2026 Kernvault Works</span><a href="https://www.instagram.com/kernvault/">Instagram</a></div></footer>
+</body></html>
