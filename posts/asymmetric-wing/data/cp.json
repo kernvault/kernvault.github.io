@@ -1,0 +1,39 @@
+{
+ "vertices": 77306,
+ "triangles": 140000,
+ "bboxMin": [
+  -0.1550000011920929,
+  -0.6195323467254639,
+  -0.04249649494886398
+ ],
+ "bboxMax": [
+  0.8289999961853027,
+  0.38009577989578247,
+  0.17800745368003845
+ ],
+ "cpMin": -1.6,
+ "cpMax": 1.0,
+ "layout": {
+  "index": [
+   0,
+   1680000
+  ],
+  "position": [
+   1680000,
+   463836
+  ],
+  "normal": [
+   2143836,
+   231918
+  ],
+  "cp": [
+   2375756,
+   77306
+  ]
+ },
+ "U": 14.0,
+ "alpha": 4.0,
+ "cells": 10730038,
+ "iteration": 866,
+ "note": "v4.1 geometry, OpenFOAM simpleFoam k-omega SST, aircraft axes x aft, y right, z up (m)"
+}

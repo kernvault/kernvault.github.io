@@ -1,16 +1,50 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" class="doc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About · Kernvault</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css"></head>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="What Kernvault Works is, and how its projects are run.">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header class="site"><div class="wrap"><a class="logo" href="./">KERNVAULT</a>
-<nav><a href="./">Projects</a><a href="about.html">About</a><a href="https://github.com/kernvault">GitHub</a></nav></div></header>
-<main class="wrap"><article>
-<div class="meta">Kernvault Works</div>
-<h1>About</h1>
-<p>Placeholder: who you are, what you build, and why Kernvault exists.</p>
-<p>Placeholder: how to get in touch.</p>
-</article></main>
-<footer><div class="wrap"><span>© 2026 Kernvault Works</span><a href="https://www.instagram.com/kernvault/">Instagram</a></div></footer>
-</body></html>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html"><span class="tick" aria-hidden="true"></span>KERNVAULT</a>
+  <nav class="primary" aria-label="Main">
+    <a href="index.html">Projects</a>
+    <a href="posts/asymmetric-wing/dossier.html">Dossier</a>
+    <a href="about.html" aria-current="page">About</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<article class="doc">
+  <p class="meta">Kernvault Works</p>
+  <h1>About</h1>
+  <p>Kernvault is a notebook of aircraft and unmanned-systems concepts. Each one goes through the same chain a real programme would use: geometry, CFD, low-order aerodynamics, flight dynamics, an autopilot, a simulator flown by hand, and finally the printer. Each page says what was done, what it found, and what is still open.</p>
+  <p>It runs on one desktop computer. That is a constraint worth keeping: if a question can't be answered properly on one machine, it gets narrowed until it can.</p>
+  <h2>How the work is judged</h2>
+  <ul class="findings">
+    <li><b>Numbers carry units and a source.</b> If a figure came from a coarse mesh or a linear model, the page says so.</li>
+    <li><b>Simulation is a prediction.</b> Nothing here has flown until it says it has.</li>
+    <li><b>Failures stay in.</b> The 12 mm that nearly made P-01 unflyable is on its page, next to the fix.</li>
+  </ul>
+  <h2>Why it's quiet</h2>
+  <p>Projects are shown when there is something true to say about them, not before. Some stay classified for a while.</p>
+  <h2>Contact</h2>
+  <p>Through Instagram: <a href="https://www.instagram.com/kernvault/" rel="noopener">@kernvault</a>.</p>
+  <p class="signoff">Engineered in shadow.</p>
+</article>
+</main>
+<footer class="site"><div class="wrap">
+  <span class="mark">KERNVAULT</span>
+  <nav aria-label="Footer"><a href="index.html">Projects</a><a href="posts/asymmetric-wing/index.html">P-01</a><a href="https://www.instagram.com/kernvault/" rel="noopener">Instagram</a></nav>
+  <span>© 2026 Kernvault Works</span>
+</div></footer>
+</body>
+</html>
