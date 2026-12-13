@@ -76,10 +76,10 @@
   });
   el("text", { x: W - M.r, y: H - 4, "text-anchor": "end", "class": "svg-label" }, sp, "ROLL MOMENT Cₗ →");
   el("text", { x: M.l, y: M.t - 4, "class": "svg-label" }, sp, "↑ PITCH Cₘ");
-  var zone = el("polygon", { fill: css("--vapor-blue"), "fill-opacity": "0.16", stroke: css("--vapor-blue"), "stroke-width": "1.2" }, sp);
+  var zone = el("polygon", { fill: css("--data-blue"), "fill-opacity": "0.16", stroke: css("--data-blue"), "stroke-width": "1.2" }, sp);
   var genG = el("g", {}, sp);
   var reqLine = el("line", { stroke: css("--slate"), "stroke-width": "1", "stroke-dasharray": "3 3" }, sp);
-  var achDot = el("circle", { r: 5, fill: css("--livery-red") }, sp);
+  var achDot = el("circle", { r: 5, fill: css("--data-red") }, sp);
   var tgt = el("g", { tabindex: "0", role: "slider", "aria-label": "Commanded roll and pitch moment", style: "cursor:grab;outline:none" }, sp);
   el("circle", { r: 14, fill: "transparent" }, tgt);
   var tgtRing = el("circle", { r: 8, fill: "none", stroke: css("--silver"), "stroke-width": "1.6" }, tgt);
@@ -117,11 +117,11 @@
   });
   var cgx = PX(-0.028), cgy = PY(0.329);
   el("circle", { cx: cgx, cy: cgy, r: 6, fill: css("--void"), stroke: silver, "stroke-width": 1.5 }, pl);
-  el("path", { d: "M" + cgx + " " + cgy + " l6 0 a6 6 0 0 1 -6 6 z M" + cgx + " " + cgy + " l-6 0 a6 6 0 0 1 6 -6 z", fill: css("--livery-red") }, pl);
+  el("path", { d: "M" + cgx + " " + cgy + " l6 0 a6 6 0 0 1 -6 6 z M" + cgx + " " + cgy + " l-6 0 a6 6 0 0 1 6 -6 z", fill: css("--data-red") }, pl);
   el("text", { x: PX(0.38), y: PY(-0.02), "text-anchor": "end", "class": "svg-label" }, pl, "FRONT WING · RIGHT");
   el("text", { x: PX(-0.62), y: PY(0.555), "class": "svg-label" }, pl, "REAR WING · LEFT");
   el("text", { x: PX(0.2), y: PY(0.8), "class": "svg-label" }, pl, "▲ NOSE UP THE PAGE");
-  var red = css("--livery-red"), blue = css("--vapor-blue");
+  var red = css("--data-red"), blue = css("--data-blue");
 
   var readout = root.querySelector(".readout");
   var verdict = root.querySelector(".verdict");

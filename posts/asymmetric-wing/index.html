@@ -6,7 +6,7 @@
 <title>Asymmetric Wing · Kernvault</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="P-01: a diagonal tandem aircraft with no plane of symmetry, taken from first principles through CFD, flight simulation on real autopilot firmware, and a print-ready build.">
-<meta name="theme-color" content="#07080a">
+<meta name="theme-color" content="#0b0c0e">
 <meta property="og:type" content="article">
 <meta property="og:title" content="P-01 · Asymmetric Wing">
 <meta property="og:description" content="Two wings. Neither of them is the main one.">
@@ -15,14 +15,14 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,300&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <a class="skip" href="#story">Skip to the story</a>
 <header class="site"><div class="wrap">
-  <a class="logo" href="../../index.html"><span class="tick" aria-hidden="true"></span>KERNVAULT</a>
+  <a class="logo" href="../../index.html">KERNVAULT</a>
   <nav class="primary" aria-label="Main">
     <a href="../../index.html" aria-current="page">Projects</a>
     <a href="dossier.html">Dossier</a>
@@ -96,24 +96,24 @@
   </div>
   <div class="wrap">
     <figure>
-      <div class="frame-media planform" style="background:#07080a">
+      <div class="frame-media planform" style="background:#0b0c0e">
         <svg class="planform-svg" viewBox="0 0 1600 1600" role="img" aria-labelledby="pf-t pf-d">
           <title id="pf-t">Planform, to scale</title>
           <desc id="pf-d">Top view of the aircraft with the centre of gravity, the two lift points and the neutral point marked. Both wings' lift acts 286 to 287 mm from the centre of gravity, so each wing carries half the weight, although the front wing has 42 percent of the area.</desc>
           <defs>
-            <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#2a2f37" stroke-width="2"/></pattern>
+            <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#37383a" stroke-width="2"/></pattern>
           </defs>
           <image href="img/planform.webp" x="0" y="0" width="1600" height="1600"/>
           <!-- neutral point (x 429 mm) -->
-          <line x1="300" y1="931" x2="1560" y2="931" stroke="#4f86c6" stroke-width="2" stroke-dasharray="10 8"/>
+          <line x1="300" y1="931" x2="1560" y2="931" stroke="#c0c2c5" stroke-width="2" stroke-dasharray="10 8"/>
           <text x="1560" y="915" text-anchor="end" class="pf-t blue">NEUTRAL POINT · 429 MM</text>
           <!-- load line between the two lift points -->
-          <line x1="1216" y1="379" x2="583" y2="1197" stroke="#e6e8eb" stroke-width="2" stroke-dasharray="4 10" opacity=".7"/>
+          <line x1="1216" y1="379" x2="583" y2="1197" stroke="#edede9" stroke-width="2" stroke-dasharray="4 10" opacity=".7"/>
           <g class="pf-lift"><circle cx="1216" cy="379" r="15"/><circle cx="1216" cy="379" r="4" class="core"/></g>
           <g class="pf-lift"><circle cx="583" cy="1197" r="15"/><circle cx="583" cy="1197" r="4" class="core"/></g>
           <!-- CG symbol -->
           <g transform="translate(931 789)">
-            <circle r="20" fill="#07080a" stroke="#e6e8eb" stroke-width="3"/>
+            <circle r="20" fill="#0b0c0e" stroke="#edede9" stroke-width="3"/>
             <path d="M0 0 L20 0 A20 20 0 0 1 0 20 Z M0 0 L-20 0 A20 20 0 0 1 0 -20 Z" fill="#d0313d"/>
           </g>
           <!-- arms: one dimension column, engineering-drawing style -->
